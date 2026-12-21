@@ -17,8 +17,8 @@ const ROUTES = [
     modeZh: 'ISR',
     badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
     directive: 'routeRules: { "/isr": { isr: 10 } }',
-    summary: '10-second Nitro ISR cache backed by PCG L2 with Cache-Tag: isr-demo.',
-    summaryZh: '基于 PCG L2 的 10 秒 Nitro ISR 缓存，支持 STALE 后台再生并携带 Cache-Tag: isr-demo。',
+    summary: 'Nitro caches the page for 10 seconds with Cache-Tag: isr-demo.',
+    summaryZh: 'Nitro 将页面缓存 10 秒，支持后台更新，并设置 Cache-Tag: isr-demo。',
   },
   {
     path: '/ssr',
@@ -80,21 +80,23 @@ export default function HomePage() {
   }
 
   return (
-    <div class="space-y-10">
-      <section class="border-t-2 border-[var(--ink)] pt-6">
-        <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--ink-muted)]">
-          <span>{t('ALIBABA CLOUD ESA PAGES', '阿里云 ESA Pages')}</span>
+    <div class="framework-home space-y-10">
+      <section class="hero">
+        <div class="hero-kicker">
+          <span>ESA Pages</span>
           <span aria-hidden="true">/</span>
-          <span>{t('ZERO-CONFIG HYBRID REFERENCE', '零配置混合渲染参考模板')}</span>
+          <span>{t('Hybrid rendering', '混合渲染')}</span>
         </div>
-        <h1 class="mt-3 text-2xl font-semibold tracking-tight text-[var(--ink)] sm:text-3xl">
-          {t('SolidStart 2 Full-Stack Hybrid Rendering Matrix', 'SolidStart 2 全栈混合渲染能力矩阵')}
-        </h1>
-        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)]">
-          {t('Zero-config SolidStart 2 + Nitro 3 reference template packaged directly by ', '由 ')}
-          <code class="rounded-xs bg-[var(--surface-subtle)] px-1 py-0.5 text-xs">esa-pcg-cli</code>
-          {t('.', ' 零配置直接打包的 SolidStart 2 + Nitro 3 参考模板。')}
-        </p>
+        <h1>SolidStart</h1>
+        <p>{t('See how Solid streams UI with Suspense and calls server functions from the browser.', '查看 Solid 如何用 Suspense 流式渲染界面，并从浏览器调用服务端函数。')}</p>
+        <div class="hero-actions">
+          <a href="#matrix-heading">
+            {t('Explore routes', '浏览路由')} <span aria-hidden="true">↓</span>
+          </a>
+          <a href="/ssr">
+            {t('Try SSR', '体验 SSR')} <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </section>
 
       <section aria-labelledby="matrix-heading">

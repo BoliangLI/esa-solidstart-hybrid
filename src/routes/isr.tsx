@@ -33,9 +33,9 @@ export default function IsrPage() {
               {t('Incremental Static Regeneration', '增量静态再生 (ISR)')}
             </h1>
             <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)]">
-              {t('Cached for 10 seconds in PCG L2 via Nitro ', '通过 Nitro ')}
+              {t('This page is cached for 10 seconds using Nitro ', '通过 Nitro ')}
               <code class="font-mono text-xs">routeRules</code>
-              {t(' with stale-while-revalidate background refresh.', ' 在 PCG L2 缓存 10 秒，到期后先返回 STALE 旧快照并在后台异步再生。')}
+              {t(' with stale-while-revalidate background refresh.', ' 将页面缓存 10 秒，到期后先返回旧快照，同时在后台更新。')}
             </p>
           </header>
 
